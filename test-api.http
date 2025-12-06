@@ -1,0 +1,24 @@
+### Test Image Processing Service
+### Make sure the app is running: npm run start:dev
+### Note: For VS Code REST Client extension only
+### For manual testing, use PowerShell or Postman (see TESTING.md)
+
+### 1. Upload an image (Update the file path below to your actual image)
+# POST http://localhost:3000/upload
+# Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+# 
+# ------WebKitFormBoundary7MA4YWxkTrZu0gW
+# Content-Disposition: form-data; name="file"; filename="image.jpg"
+# Content-Type: image/jpeg
+# 
+# < C:/path/to/your/image.jpg
+# ------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### USE POWERSHELL INSTEAD:
+### curl.exe -X POST http://localhost:3000/upload -F "file=@C:\path\to\image.jpg"
+
+### 2. Check upload status (replace {id} with actual ID from upload)
+GET http://localhost:3000/upload/YOUR_ID_HERE/status
+
+### 3. Get processed results (replace {id} with actual ID)
+GET http://localhost:3000/upload/YOUR_ID_HERE/result
